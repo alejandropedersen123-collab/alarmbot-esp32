@@ -1,0 +1,7 @@
+manifold3d==4.0.0
+numpy==2.6.0rc1
+trimesh==5.2.6
+scipy==1.18.1
+shapely==2.2.0
+lib3mf==2.5.0
+rectpack==0.2.2

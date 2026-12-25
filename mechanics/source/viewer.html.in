@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alarmbot V3 · 3D viewer</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#242837;background:#dce4ec;font:16px "Segoe UI",sans-serif;height:100dvh;display:grid;grid-template-rows:auto 1fr auto}
+header,footer,nav,aside{display:flex;align-items:center}
+header{padding:22px 4vw 0;gap:12px}
+h1{font-size:clamp(23px,3vw,34px);letter-spacing:-.05em;line-height:1;margin:0;font-weight:650}
+small,footer,span{color:#485767}
+span{margin-left:auto;font-size:15px}
+main{position:relative;min-height:0}
+canvas{width:100%;height:100%;position:absolute;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+footer{padding:0 12px 3.5vh;gap:12px;flex-direction:column;text-align:center;font-size:14px}
+nav,aside{background:white;border-radius:26px;padding:4px;box-shadow:0 4px 24px #172f4410;gap:2px}
+aside{position:absolute;right:4vw;top:50%;transform:translateY(-50%);flex-direction:column}
+button{color:#293544;background:none;padding:0 20px;height:44px;font:600 16px "Segoe UI",sans-serif;cursor:pointer;border:0;border-radius:23px}
+aside button{width:44px;padding:0;display:grid;place-items:center;font-size:26px;font-weight:400}
+button:hover{background:#d9ecf4}
+[aria-pressed=true],[aria-pressed=true]:hover{background:#292932;color:#70f7ff}
+:focus-visible{outline:3px solid #00669a;outline-offset:1px}
+canvas:focus-visible{outline-offset:-4px}
+#vista{height:100%;width:100%;object-fit:contain;position:absolute}
+[hidden]{display:none}
+@media(max-width:720px),(max-height:510px){
+header{padding-top:12px;gap:7px}span{font-size:12px}
+footer{font-size:13px;gap:7px;padding:5px 5px 12px}
+nav{width:min(99%,470px);justify-content:space-around}nav button{flex:auto;font-size:14px;padding:0 5px}
+aside{flex-direction:row;bottom:2px;top:auto;transform:none;right:50%;translate:50% 0}
+canvas{height:calc(100% - 50px)}
+aside button{height:36px;width:46px}
+}
+@media(max-width:440px){header{flex-wrap:wrap;justify-content:center}span{width:100%;text-align:center}}
+@media(max-height:510px){aside{right:12px;translate:none}canvas{height:100%}footer{padding:2px}#ayuda{display:none}}
+</style>
+<header>
+<svg viewBox="0 0 42 42" width="38" height="38" aria-hidden="true"><circle cx="21" cy="21" r="20" fill="#292932"/><circle cx="21" cy="21" r="14" fill="#0099fc"/><circle cx="21" cy="21" r="10" stroke="#23527a" stroke-width="2" fill="#70f7ff"/></svg>
+<h1>Alarmbot <small>V3</small></h1><span>290 × 274 × 218 mm</span>
+</header>
+<main>
+<canvas tabindex="0" aria-label="3D model. Use arrow keys to rotate, plus and minus to zoom, and Home to reset."></canvas>
+<img id="vista" alt="Robot view" hidden>
+<aside aria-label="Camera">
+<button title="Zoom in" aria-label="Zoom in">+</button>
+<button title="Reset camera" aria-label="Reset camera"><svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/><circle cx="12" cy="12" r="3.8"/></svg></button>
+<button title="Zoom out" aria-label="Zoom out">−</button>
+</aside>
+</main>
+<footer><nav aria-label="Model layers">
+<button>Assembled</button><button>Exploded</button><button>Electronics</button><button>Battery</button>
+</nav><div id="ayuda">Drag to rotate. Scroll or pinch to zoom.</div></footer>
+<script id="datos" type="application/octet-stream">__GLB__</script>
+<script>
+'use strict';
+const lienzo=document.querySelector('canvas'), gl=lienzo.getContext('webgl2',{antialias:true,alpha:true});
+const modos=[...document.querySelectorAll('nav button')], lupa=document.querySelectorAll('aside button');
+let modo=0,az,el,zoom,escala,centro,render=()=>{};
+function restaurar(){
+  [az,el,escala,centro]=[[.22,.32,346,15],[.49,.37,449,65],[.17,1.30,194,16],[0,1.53,166,10]][modo];
+  zoom=1;render();
+}
+function elegir(i){
+  modo=i;
+  modos.forEach((b,k)=>b.setAttribute('aria-pressed',String(i===k)));
+  restaurar();
+}
+modos.forEach((b,k)=>b.onclick=()=>elegir(k));
+function inicio(){
+  if(!gl)throw Error('WebGL 2');
+  // GLB coordinates are in meters with Y pointing up.
+  const prog=gl.createProgram();
+  function shader(tipo,txt){
+    const sh=gl.createShader(tipo);
+    gl.shaderSource(sh,'#version 300 es\n'+txt);gl.compileShader(sh);
+    if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(sh));
+    gl.attachShader(prog,sh);
+  }
+  shader(gl.VERTEX_SHADER,`
+  layout(location=0) in vec3 p;
+  uniform vec4 ang;
+  uniform vec2 tam;
+  uniform vec3 despl;
+  out vec3 v;
+  void main(){
+    vec3 a=p*1000.+despl;
+    float x=ang.x*a.x-ang.y*a.z;
+    float z=ang.y*a.x+ang.x*a.z;
+    v=vec3(x,ang.z*a.y-ang.w*z,ang.w*a.y+ang.z*z);
+    gl_Position=vec4(v.xy*tam,-v.z/550.,1.);
+  }`);
+  shader(gl.FRAGMENT_SHADER,`
+  precision highp float;
+  in vec3 v;
+  out vec4 pixel;
+  uniform vec4 base;
+  void main(){
+    vec3 n=normalize(cross(dFdx(v),dFdy(v)));
+    vec3 luz=normalize(vec3(.44,.8,.58));
+    float l=max(dot(n,luz),0.);
+    float borde=pow(1.-clamp(n.z,0.,1.),3.);
+    float brillo=pow(max(0.,dot(n,normalize(luz+vec3(0,0,1)))),48.);
+    vec3 color=base.rgb*(.65+.37*l+.09*n.y)+.20*brillo+.14*borde;
+    pixel=vec4(mix(color,base.rgb,base.w),1.);
+  }`);
+  gl.linkProgram(prog);
+  if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(prog));
+  gl.useProgram(prog);gl.enable(gl.DEPTH_TEST);gl.enable(gl.CULL_FACE);
+  const u=n=>gl.getUniformLocation(prog,n),ang=u('ang'),tam=u('tam'),base=u('base'),despl=u('despl');
+  const bytes=Uint8Array.from(atob(document.getElementById('datos').textContent.trim()),c=>c.charCodeAt(0));
+  const n=new DataView(bytes.buffer).getUint32(12,true);
+  const d=JSON.parse(new TextDecoder().decode(bytes.subarray(20,20+n)));
+  // Read the indexed meshes exported by generate.py without transforms.
+  function buffer(i,tipo){
+    const a=d.accessors[i],b=d.bufferViews[a.bufferView],start=n+28+b.byteOffset;
+    gl.bindBuffer(tipo,gl.createBuffer());
+    gl.bufferData(tipo,bytes.subarray(start,start+b.byteLength),gl.STATIC_DRAW);
+    return a;
+  }
+  const elementos=d.meshes.map(m=>{
+    const p=m.primitives[0],mat=d.materials[p.material];
+    const vao=gl.createVertexArray();gl.bindVertexArray(vao);
+    const v=buffer(p.attributes.POSITION,gl.ARRAY_BUFFER);
+    gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,3,gl.FLOAT,false,0,v.byteOffset||0);
+    const a=buffer(p.indices,gl.ELEMENT_ARRAY_BUFFER);
+    const name=m.name,id=parseInt(name,10),es=re=>re.test(name);
+    let alto=0,salida=0;
+    if((id>=4&&id<=11))alto=115;
+    else if((id>=12&&id<=15)||id===27||es(/^(Pixel|LedRing|Adapter|Buffer)/)){alto=93;salida=78;}
+    else if(id===2||es(/^(ESP|PCA)/))alto=67;
+    else if(id===3||es(/^(HC_|Grille|Sonar|Switch|Piezo)/))alto=34;
+    const capas=[true,true,alto<90&&!(id>=16&&id<=25)&&!es(/^(Horn|MG90S_knee)/),
+                  id===1||es(/^(Pack|Buck|MG90S_hip)/)];
+    return {vao,a,capas,alto,salida,rgb:mat.pbrMetallicRoughness.baseColorFactor.slice(0,3),luz:mat.emissiveFactor?.length?1:0};
+  });
+  render=()=>{
+    const w=lienzo.width,h=lienzo.height,s=2*Math.min(w,h)*zoom/escala;
+    gl.viewport(0,0,w,h);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+    gl.uniform4f(ang,Math.cos(az),Math.sin(az),Math.cos(el),Math.sin(el));
+    gl.uniform2f(tam,s/w,s/h);
+    for(const o of elementos){
+      if(!o.capas[modo])continue;
+      gl.uniform3f(despl,0,(modo===1?o.alto:0)-centro,modo===1?o.salida:0);
+      gl.uniform4f(base,...o.rgb,o.luz);
+      gl.bindVertexArray(o.vao);
+      gl.drawElements(gl.TRIANGLES,o.a.count,o.a.componentType,o.a.byteOffset||0);
+    }
+  };
+  new ResizeObserver(()=>{
+    const r=Math.min(devicePixelRatio,2);
+    lienzo.width=Math.round(lienzo.clientWidth*r);lienzo.height=Math.round(lienzo.clientHeight*r);render();
+  }).observe(lienzo);
+  const limitar=(v,a,b)=>Math.max(a,Math.min(v,b));
+  function ampliar(f){zoom=limitar(zoom*f,.52,5);render()}
+  function girar(x,y){az+=x;el=limitar(el+y,-1.56,1.56);render()}
+  lupa[0].onclick=()=>ampliar(1.2);lupa[1].onclick=restaurar;lupa[2].onclick=()=>ampliar(1/1.2);
+  lienzo.onwheel=e=>{e.preventDefault();ampliar(Math.exp(-e.deltaY*.0012))};
+  const dedos=new Map(),dist=()=>{const [a,b]=dedos.values();return Math.max(1,Math.hypot(a.x-b.x,a.y-b.y))};
+  lienzo.onpointerdown=e=>{lienzo.setPointerCapture(e.pointerId);dedos.set(e.pointerId,e)};
+  lienzo.onpointerup=lienzo.onlostpointercapture=lienzo.onpointercancel=e=>dedos.delete(e.pointerId);
+  lienzo.onpointermove=e=>{
+    const prev=dedos.get(e.pointerId);if(!prev)return;
+    const d=dedos.size===2?dist():0;dedos.set(e.pointerId,e);
+    if(d)ampliar(dist()/d);else girar((prev.x-e.x)*.009,(e.y-prev.y)*.009);
+  };
+  lienzo.onkeydown=e=>{
+    const f={ArrowLeft:()=>girar(-.1,0),ArrowRight:()=>girar(.1,0),ArrowUp:()=>girar(0,.1),
+      ArrowDown:()=>girar(0,-.1),'+':lupa[0].onclick,'-':lupa[2].onclick,Home:restaurar}[e.key];
+    if(f){e.preventDefault();f()}
+  };
+}
+try{inicio()}catch(error){
+  console.warn(error);
+  lienzo.hidden=true;document.querySelector('aside').hidden=true;
+  const foto=document.querySelector('#vista');foto.hidden=false;
+  document.querySelector('#ayuda').textContent='Static preview. Enable WebGL 2 to rotate the model.';
+  render=()=>{foto.src='views/'+['assembly','exploded','electronics','battery'][modo]+'.png'};
+}
+elegir(0);
+</script>
+</html>
