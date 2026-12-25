@@ -1,0 +1,129 @@
+{
+  "slicer": "PrusaSlicer 2.9.8",
+  "bed_mm": [
+    200,
+    200
+  ],
+  "nozzle_mm": 0.4,
+  "layer_mm": 0.2,
+  "filament_mm": 1.75,
+  "perimeters": 3,
+  "infill_percent": 15,
+  "density_g_cm3": {
+    "PETG": 1.27,
+    "TPU": 1.2
+  },
+  "supports": "Snug, threshold of 45 degrees on white, graphite, charcoal, silver and black",
+  "brim_mm": {
+    "rubber": 3,
+    "ice": 3
+  },
+  "total_grams_with_supports_excluding_coupon": 958.83,
+  "tests": [
+    {
+      "file": "00_fit_coupon.stl",
+      "objects": 1,
+      "height_mm": 3.2,
+      "grams": 4.57,
+      "warnings": []
+    },
+    {
+      "file": "black_01.3mf",
+      "objects": 4,
+      "height_mm": 40.0,
+      "grams": 35.36,
+      "warnings": []
+    },
+    {
+      "file": "blue_01.3mf",
+      "objects": 1,
+      "height_mm": 6.2,
+      "grams": 3.07,
+      "warnings": []
+    },
+    {
+      "file": "charcoal_01.3mf",
+      "objects": 5,
+      "height_mm": 37.4,
+      "grams": 77.17,
+      "warnings": []
+    },
+    {
+      "file": "charcoal_02.3mf",
+      "objects": 3,
+      "height_mm": 37.4,
+      "grams": 83.49,
+      "warnings": []
+    },
+    {
+      "file": "charcoal_03.3mf",
+      "objects": 5,
+      "height_mm": 37.4,
+      "grams": 96.76,
+      "warnings": []
+    },
+    {
+      "file": "graphite_01.3mf",
+      "objects": 5,
+      "height_mm": 105.6,
+      "grams": 258.14,
+      "warnings": []
+    },
+    {
+      "file": "ice_01.3mf",
+      "objects": 5,
+      "height_mm": 9.0,
+      "grams": 5.73,
+      "warnings": []
+    },
+    {
+      "file": "rubber_01.3mf",
+      "objects": 4,
+      "height_mm": 6.6,
+      "grams": 5.96,
+      "warnings": []
+    },
+    {
+      "file": "silver_01.3mf",
+      "objects": 11,
+      "height_mm": 41.8,
+      "grams": 24.64,
+      "warnings": []
+    },
+    {
+      "file": "silver_02.3mf",
+      "objects": 4,
+      "height_mm": 6.0,
+      "grams": 4.75,
+      "warnings": []
+    },
+    {
+      "file": "white_01.3mf",
+      "objects": 4,
+      "height_mm": 46.4,
+      "grams": 90.66,
+      "warnings": []
+    },
+    {
+      "file": "white_02.3mf",
+      "objects": 4,
+      "height_mm": 43.0,
+      "grams": 109.59,
+      "warnings": []
+    },
+    {
+      "file": "white_03.3mf",
+      "objects": 8,
+      "height_mm": 43.0,
+      "grams": 158.91,
+      "warnings": []
+    },
+    {
+      "file": "white_04.3mf",
+      "objects": 2,
+      "height_mm": 6.4,
+      "grams": 4.6,
+      "warnings": []
+    }
+  ]
+}

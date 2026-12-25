@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="297mm" height="210mm" viewBox="0 0 297 210">
+<title>Alarmbot V3 · Neutral hip horn alignment</title>
+<style>text{font-family:Arial,sans-serif;text-anchor:middle;font-size:4px;fill:#292932}.b{font-size:4.7px;font-weight:bold}.a{fill:#006997}</style>
+<rect width="297" height="210" fill="white"/>
+<text x="148.5" y="13" class="b">Alarmbot V3</text>
+<text x="148.5" y="20">Hip servos centered at 90°</text>
+<text x="148.5" y="26">A4 landscape · Top view</text>
+<defs><g id="eje" fill="none" stroke="#006997" stroke-width=".45">
+<path d="M-17 0H73.7M0 -6V6M68 -6V6M73.7 -3V3"/>
+<rect x="-15" y="-2.5" width="30" height="5" rx="2.5"/>
+<circle r="3.4"/><circle r=".6" fill="#006997"/>
+<rect x="56.6" y="-6.1" width="22.8" height="12.2" stroke-dasharray="2 1" stroke-width=".3"/>
+</g></defs>
+<g transform="translate(148.5 111)">
+<rect x="-66" y="-54" width="132" height="108" rx="26" fill="none" stroke="#292932" stroke-width=".55"/>
+<path d="M-78 0h156M0 -60v120" stroke="#a3a9b5" stroke-dasharray="2 1" stroke-width=".28"/>
+<path d="M-7 -59L0 -65 7 -59Z" fill="#006997"/>
+<text y="-69" class="b">Front · Sensor</text>
+<text y="66" class="b">Rear · Switches</text>
+<rect x="-35" y="-16" width="70" height="32" fill="#fff"/>
+<text y="-9" class="b">132 × 108 mm frame</text>
+<text y="0">Blue lines indicate the</text><text y="6">double-ended hip horns.</text>
+<text y="13" class="a">Left and right as seen by robot</text>
+<g transform="translate(-51.2 -34) scale(-1 -1)">
+<path d="M0 0H42" stroke="#40414d" stroke-width=".35" stroke-dasharray="2 1"/>
+<path d="M17 0A17 17 0 0 1 8.756 14.572" fill="none" stroke="#40414d" stroke-width=".35"/>
+<use href="#eje" transform="rotate(59)"/>
+</g>
+<text x="-78" y="-47">59°</text>
+<text class="b" x="-105" y="-66">Front left · B</text>
+<text class="a" x="-105" y="-60">CH0 / CH1</text>
+<g transform="translate(-51.2 34) scale(-1 1)">
+<path d="M0 0H42" stroke="#40414d" stroke-width=".35" stroke-dasharray="2 1"/>
+<path d="M17 0A17 17 0 0 1 14.572 8.756" fill="none" stroke="#40414d" stroke-width=".35"/>
+<use href="#eje" transform="rotate(31)"/>
+</g>
+<text x="-78" y="40">31°</text>
+<text class="b" x="-105" y="24">Rear left · A</text>
+<text class="a" x="-105" y="30">CH4 / CH5</text>
+<g transform="translate(51.2 -34) scale(1 -1)">
+<path d="M0 0H42" stroke="#40414d" stroke-width=".35" stroke-dasharray="2 1"/>
+<path d="M17 0A17 17 0 0 1 8.756 14.572" fill="none" stroke="#40414d" stroke-width=".35"/>
+<use href="#eje" transform="rotate(59)"/>
+</g>
+<text x="78" y="-47">59°</text>
+<text class="b" x="105" y="-66">Front right · A</text>
+<text class="a" x="105" y="-60">CH2 / CH3</text>
+<g transform="translate(51.2 34) scale(1 1)">
+<path d="M0 0H42" stroke="#40414d" stroke-width=".35" stroke-dasharray="2 1"/>
+<path d="M17 0A17 17 0 0 1 14.572 8.756" fill="none" stroke="#40414d" stroke-width=".35"/>
+<use href="#eje" transform="rotate(31)"/>
+</g>
+<text x="78" y="40">31°</text>
+<text class="b" x="105" y="24">Rear right · B</text>
+<text class="a" x="105" y="30">CH6 / CH7</text>
+</g>
+<text x="148.5" y="190">Print at 100% and check the 50 mm scale bar.</text>
+<path d="M123.5 196h50M123.5 193v6M173.5 193v6" stroke="#292932" stroke-width=".5"/>
+</svg>

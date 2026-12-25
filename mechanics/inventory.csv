@@ -1,0 +1,37 @@
+﻿STL;Quantity;Material;Color;sRGB;X_mm;Y_mm;Z_mm;solid_cm3_each;Supports;Notes
+00_fit_coupon.stl;1;PETG;charcoal;#292932;54.0;46.0;3.2;5.25;No;Optional servo, pilot hole and sonar fit test
+01_frame.stl;1;PETG;charcoal;#292932;132.0;108.0;27.0;42.93;No;
+02_electronics_tray.stl;1;PETG;charcoal;#292932;74.0;77.0;5.0;13.34;No;
+03_torso.stl;1;PETG;charcoal;#292932;132.0;108.0;28.6;39.94;At sensor, piezo and bridges;
+04_helmet_core.stl;1;PETG;graphite;#40414d;139.0;135.19;105.7;79.7;Inside and under bosses;
+05_forehead.stl;1;PETG;white;#ebeff5;83.03;103.05;46.71;15.93;Inside curve;
+06_temple_L.stl;1;PETG;white;#ebeff5;69.84;103.43;34.41;15.26;Inside curve;
+06_temple_R.stl;1;PETG;white;#ebeff5;69.84;103.43;34.41;15.26;Inside curve;
+07_cheek_L.stl;1;PETG;white;#ebeff5;103.8;40.28;40.79;6.62;Inside curve;
+07_cheek_R.stl;1;PETG;white;#ebeff5;103.8;40.28;40.79;6.62;Inside curve;
+08_jaw_L.stl;1;PETG;silver;#a3a9b5;96.47;38.72;41.94;3.43;Inside curve;
+08_jaw_R.stl;1;PETG;silver;#a3a9b5;96.47;38.72;41.94;3.43;Inside curve;
+09_chin.stl;1;PETG;white;#ebeff5;42.58;23.4;9.18;1.38;Inside curve;
+10_crest.stl;1;PETG;charcoal;#292932;25.5;65.0;12.79;6.34;Edge;
+11_rib_L.stl;1;PETG;charcoal;#292932;25.0;31.0;9.83;0.25;Local;
+11_rib_R.stl;1;PETG;charcoal;#292932;25.0;31.0;9.83;0.25;Local;
+12_bezel.stl;1;PETG;charcoal;#292932;53.1;53.1;19.4;11.5;Outer lip;
+13_halo.stl;1;Translucent PETG;blue;#0099fc;38.7;38.7;6.25;3.68;No;
+14_lens.stl;1;Translucent PETG;ice;#70f7ff;37.9;37.9;9.0;5.36;No;
+15_eye_back.stl;1;PETG;charcoal;#292932;45.8;45.8;4.4;3.43;No;
+16_coxa_A.stl;2;PETG;charcoal;#292932;106.5;36.5;37.3;22.05;Under arm and cradle;
+16_coxa_B.stl;2;PETG;charcoal;#292932;106.5;36.5;37.3;22.05;Under arm and cradle;
+17_knee_cover_A.stl;2;PETG;white;#ebeff5;55.0;45.0;34.98;11.92;Interior;
+17_knee_cover_B.stl;2;PETG;white;#ebeff5;55.0;45.0;34.98;11.92;Interior;
+18_access_cap.stl;4;PETG;graphite;#40414d;20.9;28.8;3.3;0.73;No;
+19_shin_A.stl;2;PETG;white;#ebeff5;63.1;68.8;43.0;36.53;Under flange and socket;
+19_shin_B.stl;2;PETG;white;#ebeff5;63.1;68.8;43.0;36.53;Under flange and socket;
+20_rim.stl;4;PETG;white;#ebeff5;29.6;29.6;6.3;2.21;Local;
+21_disk.stl;4;PETG;silver;#a3a9b5;23.06;23.06;3.7;1.39;No;
+22_strip.stl;4;Translucent PETG;ice;#70f7ff;5.05;17.8;4.25;0.38;No;
+23_foot_A.stl;2;PETG;black;#171821;33.4;24.69;40.0;16.09;Under sphere;
+23_foot_B.stl;2;PETG;black;#171821;33.4;24.69;40.0;16.09;Under sphere;
+24_hub.stl;8;PETG;silver;#a3a9b5;20.16;20.16;6.1;1.82;No;
+25_sole.stl;4;TPU 95A;rubber;#1d1d26;23.7;23.7;6.7;1.71;No;3 mm brim
+26_belly.stl;1;PETG;charcoal;#292932;62.0;85.0;22.0;14.8;On lips;
+27_trim.stl;1;PETG;silver;#a3a9b5;46.0;46.0;0.78;0.27;No;

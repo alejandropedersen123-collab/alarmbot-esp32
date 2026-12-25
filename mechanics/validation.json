@@ -1,0 +1,26 @@
+{
+  "STL_designs": 36,
+  "printed_parts": 65,
+  "checks": "Reimported STL, watertight oriented solid, one connected body",
+  "solid_volume_cm3": 676.2,
+  "dimensions_XYZ_mm": [
+    289.89,
+    273.8,
+    217.8
+  ],
+  "overlaps_above_0_001_mm3": [],
+  "sweep": {
+    "samples": 210,
+    "hip_degrees": [
+      -14,
+      14
+    ],
+    "lift_degrees": [
+      0,
+      12
+    ],
+    "step_degrees": 2,
+    "symmetry_plane_clearance_mm": 18.5,
+    "note": "Rigid sampling by mirrored leg pair. Excludes fasteners, wiring, flex and dynamics."
+  }
+}
