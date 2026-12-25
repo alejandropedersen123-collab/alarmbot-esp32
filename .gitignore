@@ -1,0 +1,31 @@
+# PlatformIO and editors
+.pio/
+.piolibdeps/
+.pioenvs/
+.vscode/
+.idea/
+.clangd/
+.cache/
+compile_commands.json
+.venv/
+__pycache__/
+.DS_Store
+Thumbs.db
+*.log
+*.swp
+*~
+
+# Slicer output, backups and temporary CAD files
+*.gcode
+*.gcode.gz
+*.bgcode
+*.gcode.3mf
+*.gx
+*.gco
+*.ufp
+*.3mf.bak
+*.3mf.tmp
+*.stl.tmp
+*.FCStd[0-9]*
+*.bak
+*.tmp
