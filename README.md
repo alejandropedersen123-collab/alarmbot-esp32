@@ -49,7 +49,7 @@ pio device monitor -b 115200
 
 1. Remove the horns and switch off servo power before uploading. Wire the logic, enable the servo rail and reset. The [calibration program](src/calibrate_90.cpp) centers CH0–CH7 at 300 ms intervals, using a nominal 1500 µs pulse.
 2. Wait for the completion message and disconnect power. Fit the horns on the closest spline without turning the shafts. Use the [full-size alignment sheet](mechanics/alignment.svg). The front hips point 59° forward and the rear hips 31° backward from the transverse axis. The knee horns are vertical.
-3. Fit the legs without their covers. In [main.cpp](src/main.cpp), adjust `OFFSET` by channel in 1° steps. Check `GIRO` for hip direction and `ELEVAR` for lift direction. The channel order is front left, front right, rear left, rear right. The default PWM limits are 205–409 counts at 50 Hz. The walking program clamps targets to 60–120°.
+3. Fit the legs without their covers. In [main.cpp](src/main.cpp), adjust `OFFSET` by channel in 1° steps. Check `GIRO` for hip direction and `ELEVAR` for lift direction. The channel order is front left, front right, rear left, rear right. The default PWM scale is 117–497 counts at 50 Hz for 0–180°, about 10.3 µs per degree. To check it with the bare horns on, set one `OFFSET` to 30: that horn should turn 30°. The walking program clamps targets to 60–120°.
 4. Close the serial monitor, switch off servo power and upload the drive firmware.
 
 ```sh
