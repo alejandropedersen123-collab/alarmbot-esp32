@@ -6,6 +6,9 @@ A 3D-printable, eight-servo quadruped inspired by Killjoy’s Alarmbot from VALO
 
 **[Download the project](https://github.com/alejandropedersen123-collab/alarmbot-esp32/archive/refs/heads/main.zip)** · [Print and assemble](mechanics/README.md) · [Wire the electronics](docs/wiring.md) · [Drive the robot](#phone-and-keyboard-controls)
 
+> **Creator credit**
+> If you work on this project or 3D-print any of its parts, tag me on Instagram as [@Cocina017](https://www.instagram.com/Cocina017/) or mention me on GitHub as [@alejandropedersen123-collab](https://github.com/alejandropedersen123-collab). One mention on either platform is enough.
+
 > **V3 prototype.** The firmware builds, and the control logic, phone interface, CAD clearances and slicing have been checked digitally. The robot has yet to be built and tested under load. Start with the [fit coupon](mechanics/STL/00_fit_coupon.stl) and a single leg.
 
 | Specification | V3 design |
