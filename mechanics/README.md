@@ -1,5 +1,8 @@
 # V3 printing and assembly guide
 
+> **Creator credit**
+> If you work on this project or 3D-print any of its parts, tag me on Instagram as [@Cocina017](https://www.instagram.com/Cocina017/) or mention me on GitHub as [@alejandropedersen123-collab](https://github.com/alejandropedersen123-collab). One mention on either platform is enough.
+
 <p align="center"><img src="views/front.png" width="570" alt="Front view with the cyan eye, exposed ultrasonic transducers and four rounded feet"></p>
 
 The neutral stance measures **289.9 × 273.8 × 217.8 mm** in width, depth and height. The frame measures 132 × 108 mm. The eye houses the LED ring. The two smaller torso openings expose the sonar transducers.
