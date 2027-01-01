@@ -7,7 +7,9 @@
 
 constexpr uint8_t SDA_PIN = 21, SCL_PIN = 22, TRIG = 5, ECHO = 18;
 constexpr uint8_t BUZZER = 25, LED_PIN = 26, NUM_LEDS = 12, CANAL_AUDIO = 0;
-constexpr uint16_t SERVOMIN = 205, SERVOMAX = 409;  // Counts at 50 Hz
+// Counts at 50 Hz for 0 and 180 degrees: 571 and 2427 us, 10.3 us per degree.
+// An MG90S turns only about 97 degrees between 1000 and 2000 us.
+constexpr uint16_t SERVOMIN = 117, SERVOMAX = 497;
 // Leg order is front left, front right, rear left and rear right.
 constexpr uint8_t COXA[] = {0, 2, 4, 6}, TIBIA[] = {1, 3, 5, 7};
 // Mirrored B/A/A/B mounts. Both rear knees face backward.
